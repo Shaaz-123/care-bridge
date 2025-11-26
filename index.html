@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shaaz Care Bridge</title>
+
+  <!-- TailwindCSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <style>
+    body { background: #f9fafb; }
+    .hiddenTab { display: none; }
+  </style>
+</head>
+
+<body class="bg-gray-50">
+
+  <!-- NAVBAR -->
+  <nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex justify-between items-center h-16">
+
+        <div class="flex items-center gap-2 cursor-pointer" onclick="showTab('home')">
+          <i data-lucide="heart" class="w-8 h-8 text-blue-600"></i>
+          <span class="text-xl font-bold text-gray-800">Shaaz Care Bridge</span>
+        </div>
+
+        <div class="hidden md:flex space-x-8 font-semibold">
+          <button onclick="showTab('home')"     class="nav-btn">Home</button>
+          <button onclick="showTab('donate')"   class="nav-btn">Donate</button>
+          <button onclick="showTab('ngo')"      class="nav-btn">NGO</button>
+          <button onclick="showTab('receive')"  class="nav-btn">Receive Help</button>
+        </div>
+
+        <button class="md:hidden" onclick="toggleMenu()">
+          <i id="mobileIcon" data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+
+      </div>
+
+      <div id="mobileMenu" class="md:hidden hidden pb-4 space-y-2">
+        <button onclick="mobileNav('home')" class="block w-full px-4 py-2 hover:bg-gray-100">Home</button>
+        <button onclick="mobileNav('donate')" class="block w-full px-4 py-2 hover:bg-gray-100">Donate</button>
+        <button onclick="mobileNav('ngo')" class="block w-full px-4 py-2 hover:bg-gray-100">NGO</button>
+        <button onclick="mobileNav('receive')" class="block w-full px-4 py-2 hover:bg-gray-100">Receive Help</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HOME PAGE -->
+  <div id="home" class="tabPage">
+
+    <div class="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-20 px-4 text-center">
+      <h1 class="text-5xl font-bold mb-6">Shaaz Care Bridge</h1>
+      <p class="text-2xl mb-8">Connecting Hearts, Reducing Waste, Changing Lives</p>
+
+      <div class="flex flex-wrap justify-center gap-4">
+        <button onclick="showTab('donate')" class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold">Donate Now</button>
+        <button onclick="showTab('ngo')" class="border-2 border-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-600">NGO Partner</button>
+        <button onclick="showTab('receive')" class="bg-green-500 px-8 py-3 rounded-lg font-semibold hover:bg-green-600">Receive Help</button>
+      </div>
+    </div>
+
+    <div class="py-16 max-w-6xl mx-auto px-4 grid md:grid-cols-4 gap-8">
+      <div class="bg-white p-6 rounded-lg shadow text-center">
+        <div class="text-4xl text-blue-600 font-bold">2,500+</div>
+        <p class="text-gray-600">Donations</p>
+      </div>
+      <div class="bg-white p-6 rounded-lg shadow text-center">
+        <div class="text-4xl text-green-600 font-bold">50+</div>
+        <p class="text-gray-600">NGO Partners</p>
+      </div>
+      <div class="bg-white p-6 rounded-lg shadow text-center">
+        <div class="text-4xl text-purple-600 font-bold">10,000+</div>
+        <p class="text-gray-600">Lives Touched</p>
+      </div>
+      <div class="bg-white p-6 rounded-lg shadow text-center">
+        <div class="text-4xl text-orange-600 font-bold">25+</div>
+        <p class="text-gray-600">Collection Centers</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- DONATE PAGE -->
+  <div id="donate" class="tabPage hiddenTab max-w-4xl mx-auto py-12 px-4">
+    <div class="bg-white p-8 rounded-lg shadow">
+
+      <h2 class="text-3xl font-bold text-center text-blue-600 mb-6">Donation Form</h2>
+
+      <form id="donationForm" class="space-y-6">
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div>
+            <label class="font-semibold text-sm">Your Name *</label>
+            <input required id="name" class="input" placeholder="Enter your name" />
+          </div>
+          <div>
+            <label class="font-semibold text-sm">Phone Number *</label>
+            <input required id="phone" class="input" placeholder="Enter phone number" />
+          </div>
+        </div>
+
+        <div>
+          <label class="font-semibold text-sm">Pickup Address *</label>
+          <textarea required id="address" class="input" rows="3"></textarea>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div>
+            <label class="font-semibold text-sm">Item Type *</label>
+            <select required id="itemType" class="input">
+              <option value="">Select Category</option>
+              <option>Winter Clothes</option><option>Groceries</option>
+              <option>Food Items</option><option>Books</option>
+              <option>Toys</option><option>Furniture</option><option>Other</option>
+            </select>
+          </div>
+          <div>
+            <label class="font-semibold text-sm">Quantity *</label>
+            <input required id="quantity" class="input" placeholder="e.g., 10 pieces" />
+          </div>
+        </div>
+
+        <div>
+          <label class="font-semibold text-sm">Pickup Date *</label>
+          <input required id="date" type="date" class="input" />
+        </div>
+
+        <div>
+          <label class="font-semibold text-sm">Description (Optional)</label>
+          <textarea id="desc" class="input" rows="3"></textarea>
+        </div>
+
+        <button class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold flex items-center justify-center gap-2">
+          <i data-lucide="upload"></i> Submit Donation Request
+        </button>
+
+      </form>
+
+      <div class="mt-6 bg-blue-50 p-4 rounded-lg">
+        <h3 class="font-bold mb-2">📋 Guidelines</h3>
+        <ul class="text-gray-700 text-sm space-y-1">
+          <li>• Items should be in usable condition</li>
+          <li>• NGO will verify items during pickup</li>
+          <li>• You’ll get confirmation within 24 hours</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- NGO PAGE -->
+  <div id="ngo" class="tabPage hiddenTab max-w-6xl mx-auto py-12 px-4">
+
+    <h2 class="text-3xl font-bold text-center mb-8">NGO Dashboard</h2>
+
+    <div class="grid md:grid-cols-3 gap-6 mb-6">
+      <div class="cardStat bg-blue-600">45<br><span>Pending Pickups</span></div>
+      <div class="cardStat bg-green-600">128<br><span>Completed This Month</span></div>
+      <div class="cardStat bg-purple-600">1,250<br><span>Total Beneficiaries</span></div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow p-6">
+      <h3 class="font-bold text-xl mb-4">Recent Donation Requests</h3>
+
+      <table class="w-full text-left">
+        <thead class="bg-gray-50">
+          <tr><th class="td">Donor</th><th class="td">Item</th><th class="td">Quantity</th><th class="td">Status</th></tr>
+        </thead>
+        <tbody id="donationTable"></tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <!-- RECEIVE PAGE -->
+  <div id="receive" class="tabPage hiddenTab max-w-6xl mx-auto py-12 px-4">
+
+    <h2 class="text-3xl font-bold text-center mb-8">Find Nearby Centers</h2>
+
+    <div class="bg-white p-6 rounded-lg shadow mb-8">
+      <div class="flex gap-4">
+        <input class="input flex-1" placeholder="Enter your pincode" />
+        <button class="bg-blue-600 text-white px-6 py-2 rounded-lg">Search</button>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+
+      <script>
+        const centers = [
+          {name:"Help Foundation", address:"Rohini, Delhi", distance:"2.5 km", items:"Clothes, Food"},
+          {name:"Care NGO", address:"Pitampura, Delhi", distance:"3.8 km", items:"Winter Clothes"},
+          {name:"Seva Trust", address:"Model Town", distance:"4.2 km", items:"All Items"},
+          {name:"Hope Center", address:"Azadpur", distance:"5.1 km", items:"Food, Books"}
+        ];
+      </script>
+
+      <div id="centerList" class="contents"></div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-800 text-white py-8 mt-16">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-8 px-4">
+
+      <div>
+        <h3 class="text-xl font-bold mb-4">Shaaz Care Bridge</h3>
+        <p class="text-gray-300">Connecting donors with needy people through NGOs.</p>
+      </div>
+
+      <div>
+        <h3 class="text-xl font-bold mb-4">Quick Links</h3>
+        <ul class="text-gray-300 space-y-2">
+          <li>About Us</li><li>How It Works</li><li>Partner NGOs</li><li>Contact</li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-xl font-bold mb-4">Contact Us</h3>
+        <p class="text-gray-300">📞 +91 98765 43210</p>
+        <p class="text-gray-300">✉ contact@shaazcarebridge.org</p>
+      </div>
+
+    </div>
+
+    <div class="text-center text-gray-400 mt-6 border-t border-gray-700 pt-6">
+      © 2024 Shaaz Care Bridge. Built with ❤️ for humanity.
+    </div>
+  </footer>
+
+
+  <!-- JS LOGIC -->
+  <script>
+    lucide.createIcons();
+
+    function showTab(tab) {
+      document.querySelectorAll(".tabPage").forEach(t => t.classList.add("hiddenTab"));
+      document.getElementById(tab).classList.remove("hiddenTab");
+    }
+
+    function toggleMenu() {
+      const menu = document.getElementById("mobileMenu");
+      const icon = document.getElementById("mobileIcon");
+      menu.classList.toggle("hidden");
+      icon.setAttribute("data-lucide", menu.classList.contains("hidden") ? "menu" : "x");
+      lucide.createIcons();
+    }
+
+    function mobileNav(tab) {
+      toggleMenu();
+      showTab(tab);
+    }
+
+    // Donations Table
+    let donationList = [
+      { donor: "Rajesh Kumar", item: "Winter Clothes", quantity: "20 pieces", status: "Picked Up" },
+      { donor: "Priya Sharma", item: "Groceries", quantity: "15 kg", status: "Pending" },
+      { donor: "Amit Singh", item: "Food Items", quantity: "10 packets", status: "Distributed" }
+    ];
+
+    function loadDonations() {
+      const tbl = document.getElementById("donationTable");
+      tbl.innerHTML = "";
+      donationList.forEach(d => {
+        tbl.innerHTML += `
+          <tr class="border-t">
+            <td class="px-4 py-2">${d.donor}</td>
+            <td class="px-4 py-2">${d.item}</td>
+            <td class="px-4 py-2">${d.quantity}</td>
+            <td class="px-4 py-2">${d.status}</td>
+          </tr>
+        `;
+      });
+    }
+    loadDonations();
+
+    // Load Centers
+    const centerListEl = document.getElementById("centerList");
+    centers.forEach(c => {
+      centerListEl.innerHTML += `
+        <div class="bg-white p-6 rounded-lg shadow">
+          <h3 class="font-bold text-xl">${c.name}</h3>
+          <p>${c.address}</p>
+          <p class="text-blue-600 font-semibold">${c.distance} away</p>
+          <p class="text-gray-600 text-sm">Items: ${c.items}</p>
+          <button class="w-full bg-green-600 text-white py-2 mt-4 rounded-lg">Book Appointment</button>
+        </div>
+      `;
+    });
+
+    // Donation Form Submit
+    document.getElementById("donationForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      alert("Donation request submitted! NGO will contact you.");
+    });
+  </script>
+
+  <style>
+    .input { width:100%; padding:10px; border:1px solid #ccc; border-radius:8px; }
+    .nav-btn { color:#444; }
+    .cardStat { 
+      color:white; padding:20px; border-radius:10px; 
+      text-align:center; font-size:26px; font-weight:bold;
+    }
+    .cardStat span { font-size:14px; opacity:.9; }
+    .td { padding:10px; font-weight:bold; }
+  </style>
+
+</body>
+</html>
+
+
+
+
